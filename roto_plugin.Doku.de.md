@@ -71,6 +71,7 @@ items.conf
     Aktor - Kanal zum Öffnen des Dachfensters
     Zum Starten des Dachfensters wird der Aktor-Kanal für eine Sekunde eingeschalten. 
     Zum Stoppen der Fahrt wird ein weiterer Impuls mit einer Sekunden gegeben.
+
 *roto_actor_close (obligatorisch/alternativ))
     Das Item zum Ansteuern des Aktors muss auf Ebene des Objekt-Items bekannt gemacht werden.
     Aktor - Kanal zum Schließen des Dachfensters
