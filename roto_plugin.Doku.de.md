@@ -8,7 +8,7 @@ Die Position wird dabei vom Plugin laufend im Positions-Item aktualisiert. Dazu 
 
 Ansteuerung mit zwei Schaltaktoren zwischen Pin 1 und 2 sowie zwischen Pin 1 und Pin 3.
 
-Referenzfahrt:
+##Referenzfahrt:
 Beim ersten Start des Plugins wird die Position mit 50% angenommen. (Item wird mit value = 50 auf initialer Wert 50% gesetzt)
 Wird das Dachfenster / die Jalousie ganz Auf- oder Zugefahren wird die Position auf roto_time_up oder roto_time_down korrigiert.
 
