@@ -16,6 +16,8 @@ Wird das Dachfenster / die Jalousie ganz Auf- oder Zugefahren wird die Position 
 
 # Configuration
 
+das Roto Plugin muss in [smarthome.py Basisverzeichnis]/plugins/roto kopiert werden.
+
 ## plugin.conf
 
 Folgende Zeilen sind in die Datei plugin.conf einzutragen:
