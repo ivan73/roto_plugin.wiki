@@ -32,11 +32,11 @@ items.conf
 
 *roto_plugin(obligatorisch) = active
     Kennzeichnet das Item als Objekt-Item des Roto-Plugins
-    Der Wert dieses Attributs muss zwingend "active" sein, damit das Plugin das Item berücksichtigt. 
+    Der Wert dieses Attributs muss zwingend **active** sein, damit das Plugin das Item berücksichtigt. 
 
 *type (obligatorisch):
     Datentp des Objekt-Items
-    Für das Objekt-Item muss immer der Datentyp "bool" verwendet werden.
+    Für das Objekt-Item muss immer der Datentyp **bool** verwendet werden.
 
 *eval_trigger (obligatorisch)
     Das Objektitems muss getriggert werden wenn eine Taste (oder Button) gedrückt wird, 
@@ -47,12 +47,12 @@ items.conf
     eval = not sh.Dg.Flur.Dachfenster.Roto
     
 *roto_up_down (obligatorisch)
-    Das Taster-Item, dass überwacht werden soll, muss auf Ebene des Objekt-Items über das Attribut "roto_up_down" angegeben werden.
+    Das Taster-Item, dass überwacht werden soll, muss auf Ebene des Objekt-Items bekannt gemacht werden.
     Bei einem 0-Signal fährt der Aktor Auf.
     Bei einem 1-Signal fährt der Aktor Ab/Zu.
 
 *roto_stop (obligatorisch)
-    Das Taster-Item, dass überwacht werden soll, muss auf Ebene des Objekt-Items über das Attribut "roto_stop" angegeben werden.
+    Das Taster-Item, dass überwacht werden soll, muss auf Ebene des Objekt-Items bekannt gemacht werden.
     Wird das Item während der Fahrt geändert:
         Mit einem 0 oder 1 Signal wird die Fahrt gestoppt.
     
@@ -61,31 +61,31 @@ items.conf
     Bei einem 1-Signal fährt der Aktor einen Schritt Ab/Zu. (Schrittweite einstellbar über roto_time_step)
 
 *roto_position (0-100)(obligatorisch)
-    Das Item, dass überwacht bzw. geschrieben werden soll, muss auf Ebene des Objekt-Items über das Attribut "roto_up_down" angegeben werden.
+    Das Item in welches die Position geschrieben werden soll, muss auf Ebene des Objekt-Items bekannt gemacht werden. 
     Über dieses Item wird die errechnete Position aktualisiert. 
     Wird dieses Item auf einen Wert gesetzt, wird diese Position angefahren.
     
 ### bei Roto Dachfenster mit Schaltaktoren:
 *roto_actor_open (obligatorisch/alternativ)
-    Das Item, dass gesetzt werden soll, muss auf Ebene des Objekt-Items über das Attribut "roto_up_down" angegeben werden.
+    Das Item zum Ansteuern des Aktors muss auf Ebene des Objekt-Items bekannt gemacht werden.
     Aktor - Kanal zum Öffnen des Dachfensters
     Zum Starten des Dachfensters wird der Aktor-Kanal für eine Sekunde eingeschalten. 
     Zum Stoppen der Fahrt wird ein weiterer Impuls mit einer Sekunden gegeben.
 *roto_actor_close (obligatorisch/alternativ))
-    Das Item, dass gesetzt werden soll, muss auf Ebene des Objekt-Items über das Attribut "roto_up_down" angegeben werden.
+    Das Item zum Ansteuern des Aktors muss auf Ebene des Objekt-Items bekannt gemacht werden.
     Aktor - Kanal zum Schließen des Dachfensters
     Zum Starten des Dachfensters wird der Aktor-Kanal für eine Sekunde eingeschalten. 
     Zum Stoppen der Fahrt wird ein weiterer Impuls mit einer Sekunden gegeben.
     
 ### Alternativ bei Jalosieaktoren:
 *roto_actor_up_down (obligatorisch/alternativ))
-    Das Item, dass gesetzt werden soll, muss auf Ebene des Objekt-Items über das Attribut "roto_up_down" angegeben werden.
+    Das Item zum Ansteuern des Aktors muss auf Ebene des Objekt-Items bekannt gemacht werden.
     Aktor - Kanal zum Runterfahren bzw. Rauffahren der Jalousie
     Beim Runter fahren wird das Item auf 0 gesetzt
     Beim Rauf fahren wird das Item auf 1 gesetzt
 
 *roto_actor_stop (obligatorisch/alternativ))
-    Das Item, dass gesetzt werden soll, muss auf Ebene des Objekt-Items über das Attribut "roto_up_down" angegeben werden.
+    Das Item zum Ansteuern des Aktors muss auf Ebene des Objekt-Items bekannt gemacht werden.
     Aktor - Kanal zum Stoppen der Jalousie
     Zum Stoppen der Jalousie wird das Item auf 1 gesetzt
     
@@ -198,6 +198,5 @@ Bei Jalousieaktoren werden die Items "Aktor_Zu" und "Aktor_Auf" auskommentiert w
                 roto_actor_open = Dg.Flur.Dachfenster.Aktor_Auf  # Item Schaltaktor für Roto Dachfenster!!
 				roto_actor_close = Dg.Flur.Dachfenster.Aktor_Zu # Item Schaltaktor für Roto Dachfenster!!
 </pre>
-
 
 
