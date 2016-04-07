@@ -55,9 +55,7 @@ items.conf
 
 *roto_stop (obligatorisch)
     Das Taster-Item, dass überwacht werden soll, muss auf Ebene des Objekt-Items bekannt gemacht werden.
-    Wird das Item während der Fahrt geändert:
-        Mit einem 0 oder 1 Signal wird die Fahrt gestoppt.
-    
+    Wird das Item während der Fahrt geändert: - Mit einem 0 oder 1 Signal wird die Fahrt gestoppt.
     ansonsten:
     Bei einem 0-Signal fährt der Aktor einen Schritt Auf. (Schrittweite einstellbar über roto_time_step)
     Bei einem 1-Signal fährt der Aktor einen Schritt Ab/Zu. (Schrittweite einstellbar über roto_time_step)
