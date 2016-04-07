@@ -172,7 +172,7 @@ items.conf
                 roto_cycle_time = 5 # [Sekunden] Aktualisierungsintervall des Positionsitems
 </pre>
 
-Bei Jalousieaktoren werden die Items "Aktor_Zu" und "Aktor_Auf" auskommentiert werden, und dafür die beiden Items "Aktor_Auf_ab" und "Aktor_stop" aktiviert werden.
+Bei Jalousieaktoren müssen die Items "Aktor_Zu" und "Aktor_Auf" deaktiviert (#) werden, und dafür die beiden Items "Aktor_Auf_ab" und "Aktor_stop" aktiviert werden.
 
 <pre>
 # items/example.conf
