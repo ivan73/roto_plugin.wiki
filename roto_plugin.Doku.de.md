@@ -4,6 +4,10 @@ Das Plugin errechnet die aktuelle Position des Dachfensters (alternativ der Jalo
 Die Position wird dabei vom Plugin laufend im Positions-Item aktualisiert. Dazu triggert sich das Plugin während der Fahrt selber (mittels Scheduler)
 Über das (externe) Setzen des Positions-Item können auch Positionen angefahren werden.
 
+![](https://knx-user-forum.de/filedata/fetch?id=712412)
+
+Ansteuerung mit zwei Schaltaktoren zwischen Pin 1 und 2 sowie zwischen Pin 1 und Pin 3.
+
 Referenzfahrt:
 Beim ersten Start des Plugins wird die Position mit 50% angenommen. (Item wird mit value = 50 auf initialer Wert 50% gesetzt)
 Wird das Dachfenster / die Jalousie ganz Auf- oder Zugefahren wird die Position auf roto_time_up oder roto_time_down korrigiert.
