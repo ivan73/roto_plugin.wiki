@@ -68,43 +68,45 @@ items.conf
     Das Item in welches die Position geschrieben werden soll, muss auf Ebene des Objekt-Items bekannt gemacht werden. 
     Über dieses Item wird die errechnete Position aktualisiert. 
     Wird dieses Item auf einen Wert gesetzt, wird diese Position angefahren.
+
+*roto_time_up (in Sekunden)(optional, default 60 Sekunden)
+    max. Fahrzeit beim Auffahren (wird für die Berechnung der Position benötigt)
+    
+*roto_time_down (in Sekunden)(optional, default 60 Sekunden)
+    max. Fahrzeit beim Ab/Zu-Fahren (wird für die Berechnung der Position benötigt)
+    
+*roto_time_step (in Sekunden)(optional, default 10 Sekunden)
+    wird das Dachfenster / Jalousie schrittweise verfahren kann hier die Schrittweite in Sekunden angegeben werden.
+    
+*roto_cycle_time (in Sekunden)(optional, default 5 Sekunden)
+    Zeit innerhalb welchem Zeitabstand das Positionsitem während der Fahrt aktualisert wird.
     
 ### bei Roto Dachfenster mit Schaltaktoren:
 *roto_actor_open (obligatorisch/alternativ)
     Das Item zum Ansteuern des Aktors muss auf Ebene des Objekt-Items bekannt gemacht werden.
-    Aktor - Kanal zum Öffnen des Dachfensters
+    Aktor - Kanal zum Öffnen des Dachfensters.
     Zum Starten des Dachfensters wird der Aktor-Kanal für eine Sekunde eingeschalten. 
     Zum Stoppen der Fahrt wird ein weiterer Impuls mit einer Sekunden gegeben.
 
 *roto_actor_close (obligatorisch/alternativ))
     Das Item zum Ansteuern des Aktors muss auf Ebene des Objekt-Items bekannt gemacht werden.
-    Aktor - Kanal zum Schließen des Dachfensters
+    Aktor - Kanal zum Schließen des Dachfensters.
     Zum Starten des Dachfensters wird der Aktor-Kanal für eine Sekunde eingeschalten. 
     Zum Stoppen der Fahrt wird ein weiterer Impuls mit einer Sekunden gegeben.
     
-### Alternativ bei Jalosieaktoren:
+### Alternativ bei Jalousieaktoren:
 *roto_actor_up_down (obligatorisch/alternativ))
     Das Item zum Ansteuern des Aktors muss auf Ebene des Objekt-Items bekannt gemacht werden.
-    Aktor - Kanal zum Runterfahren bzw. Rauffahren der Jalousie
-    Beim Runter fahren wird das Item auf 0 gesetzt
-    Beim Rauf fahren wird das Item auf 1 gesetzt
+    Aktor - Kanal zum Runterfahren bzw. Rauffahren der Jalousie.
+    Beim Runter fahren wird das Item auf 0 gesetzt.
+    Beim Rauf fahren wird das Item auf 1 gesetzt.
 
 *roto_actor_stop (obligatorisch/alternativ))
     Das Item zum Ansteuern des Aktors muss auf Ebene des Objekt-Items bekannt gemacht werden.
-    Aktor - Kanal zum Stoppen der Jalousie
-    Zum Stoppen der Jalousie wird das Item auf 1 gesetzt
+    Aktor - Kanal zum Stoppen der Jalousie.
+    Zum Stoppen der Jalousie wird das Item auf 1 gesetzt.
     
-*roto_time_up (in Sekunden)(optional, default 60 Sekunden)
-    max. Fahrzeit beim Auffahren (wird für die Berechnung der Position benötigt)
-    
-*roto_time_down (in Sekunden)(optional, default 60 Sekunden)
-    max. Fahrzeit beim Ab/Zu-Fahren(wird für die Berechnung der Position benötigt)
-    
-*roto_time_step (in Sekunden)(optional, default 10 Sekunden)
-    wird das Dachfenster / Jalousie schrittweise verfahren kann hier die Schrittweite in Sekunden angegeben werden
-    
-*roto_cycle_time (in Sekunden)(optional, default 5 Sekunden)
-    Zeit innerhalb welchem Zeitabstand das Positionsitem während der Fahrt aktualisert wird
+
 
 # Beispiel
 
@@ -162,17 +164,21 @@ items.conf
 				roto_up_down = Dg.Flur.Dachfenster.Auf_ab # Taster 0 ab ; 1 auf
 				roto_stop = Dg.Flur.Dachfenster.Lamellenverstellung_stop # Stop oder 0 Schritt ab ; 1 Schritt auf
 				roto_position = Dg.Flur.Dachfenster.Position # aktuelle Position oder Position anfahren 0-100
-				roto_actor_up_down = Dg.Flur.Dachfenster.Aktor_Auf_ab # Item GA des Jalousiekators
-				roto_actor_stop = Dg.Flur.Dachfenster.Aktor_stop # Item GA des Jalousiekators
-                #roto_actor_open = Dg.Flur.Dachfenster.Aktor_Auf  # Item Schaltaktor für Roto Dachfenster!!
-				#roto_actor_close = Dg.Flur.Dachfenster.Aktor_Zu # Item Schaltaktor für Roto Dachfenster!!
+				#roto_actor_up_down = Dg.Flur.Dachfenster.Aktor_Auf_ab # Item GA des Jalousiekators
+				#roto_actor_stop = Dg.Flur.Dachfenster.Aktor_stop # Item GA des Jalousiekators
+                roto_actor_open = Dg.Flur.Dachfenster.Aktor_Auf  # Item Schaltaktor für Roto Dachfenster!!
+				roto_actor_close = Dg.Flur.Dachfenster.Aktor_Zu # Item Schaltaktor für Roto Dachfenster!!
 				roto_time_up = 60 # [Sekunden] max. Fahrzeit beim Auffahren
 				roto_time_down = 58 # [Sekunden] max. Fahrzeit beim Ab(Zu)fahren
 				roto_time_step = 6 # [Sekunden] Zeit beim Schrittweise fahren
                 roto_cycle_time = 5 # [Sekunden] Aktualisierungsintervall des Positionsitems
 </pre>
 
+### bei verwendung mit Jalousieaktoren:
 Bei Jalousieaktoren müssen die Items "Aktor_Zu" und "Aktor_Auf" deaktiviert (#) werden, und dafür die beiden Items "Aktor_Auf_ab" und "Aktor_stop" aktiviert werden.
+Ebenso müssen im Objekt-Item '[[[[Roto]]]] die Items "roto_actor_open" und "roto_actor_close" deaktiviert, und dafür die beiden Items "roto_actor_up_down" und "roto_actor_stop" aktiviert (und die ensprechende Item-Adressen angepasst) werden.
+
+# Beispiel / Änderungen bei Verwendung mit Jalousie
 
 <pre>
 # items/example.conf
@@ -198,10 +204,10 @@ Bei Jalousieaktoren müssen die Items "Aktor_Zu" und "Aktor_Auf" deaktiviert (#)
 				knx_dpt = 1
 				knx_send = 4/2/115
 			[[[[Roto]]]]    # Objekt Item / wird für das Plugin benötigt!!
-				#roto_actor_up_down = Dg.Flur.Dachfenster.Aktor_Auf_ab # Item GA des Jalousiekators
-				#roto_actor_stop = Dg.Flur.Dachfenster.Aktor_stop # Item GA des Jalousiekators
-                roto_actor_open = Dg.Flur.Dachfenster.Aktor_Auf  # Item Schaltaktor für Roto Dachfenster!!
-				roto_actor_close = Dg.Flur.Dachfenster.Aktor_Zu # Item Schaltaktor für Roto Dachfenster!!
+				roto_actor_up_down = Dg.Flur.Dachfenster.Aktor_Auf_ab # Item GA des Jalousiekators
+				roto_actor_stop = Dg.Flur.Dachfenster.Aktor_stop # Item GA des Jalousiekators
+                #roto_actor_open = Dg.Flur.Dachfenster.Aktor_Auf  # Item Schaltaktor für Roto Dachfenster!!
+				#roto_actor_close = Dg.Flur.Dachfenster.Aktor_Zu # Item Schaltaktor für Roto Dachfenster!!
 </pre>
 
 
